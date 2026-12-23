@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "suite": "Guardrails for AI Agents — Enforcing Policy Where the Action Happens",
+  "draft": true,
+  "items": [
+    {
+      "id": "main-book",
+      "kind": "book",
+      "title": "Main Book — Guardrails for AI Agents",
+      "description": "Twelve chapters from first principles to production: excessive agency, the intent gap, the runTool gate, policy as code, input/output screens, SpiceDB authorization, real approvals, concurrency and idempotency, audit evidence, testing, and the rollout. Every concept through the Four-Question Framework, with diagrams, cartoons and full code. Read online or download the PDF.",
+      "tags": ["book", "12 chapters", "full code"],
+      "source": "content/books/main-book.json",
+      "download": "content/books/main-book.pdf",
+      "cover": "content/assets/fig-action-boundary.png",
+      "minutes": 260
+    },
+    {
+      "id": "companion-workbook",
+      "kind": "book",
+      "title": "Companion Workbook — 10 Labs with Answer Keys",
+      "description": "Hands-on labs: map the blast radius, write your first policy file, build the gate from a spec, run the screens, SpiceDB authorization, approval lanes, break the concurrency, hash-chained audit evidence, three debugging incidents, the go-live audit — every lab with a complete worked answer key.",
+      "tags": ["workbook", "labs", "answer keys"],
+      "source": "content/books/companion-workbook.json",
+      "download": "content/books/companion-workbook.pdf",
+      "cover": "content/assets/fig-verdicts.png",
+      "minutes": 220
+    },
+    {
+      "id": "tutorial-00", "kind": "doc",
+      "title": "Part 0 — Introduction, Architecture & Setup",
+      "description": "Product & learning outcomes · audience & prerequisites · end-to-end architecture (Mermaid + ASCII) · series roadmap · workspace tree. Build Gatehouse: TypeScript 5.x on Node 22, PostgreSQL, SpiceDB, OpenGuardrails, Docker Compose.",
+      "tags": ["tutorial", "architecture", "setup"],
+      "source": "content/docs/part-00-introduction.md", "minutes": 25
+    },
+    {
+      "id": "tutorial-01", "kind": "doc",
+      "title": "Part 1 — The Policy Store",
+      "description": "Versioned policy files, Zod validation at load, total precedence (deny > ask > allow), and six fixture tests that pin the policy's meaning.",
+      "tags": ["tutorial", "policy", "zod"],
+      "source": "content/docs/part-01-policy-store.md", "minutes": 35
+    },
+    {
+      "id": "tutorial-02", "kind": "doc",
+      "title": "Part 2 — The Gate (runTool)",
+      "description": "The one boundary: deny by default, Object.hasOwn, strict schemas, deep freeze, real-state checks, re-verified approvals — and the nine-fixture worst-night suite.",
+      "tags": ["tutorial", "gate", "typescript"],
+      "source": "content/docs/part-02-the-gate.md", "minutes": 45
+    },
+    {
+      "id": "tutorial-03", "kind": "doc",
+      "title": "Part 3 — Input & Output Screens",
+      "description": "OpenGuardrails' evaluate API as a sidecar: redact secrets with restore maps, fail closed by class, cover every ingress path including tool and MCP results.",
+      "tags": ["tutorial", "openguardrails", "screens"],
+      "source": "content/docs/part-03-input-output-screens.md", "minutes": 35
+    },
+    {
+      "id": "tutorial-04", "kind": "doc",
+      "title": "Part 4 — Atomic Caps, Idempotency, Intents",
+      "description": "PostgreSQL as the referee: conditional updates end the two-coffee race, idempotency keys turn retries into no-ops, intent objects close the asked-for gap.",
+      "tags": ["tutorial", "postgres", "concurrency"],
+      "source": "content/docs/part-04-atomic-postgres.md", "minutes": 40
+    },
+    {
+      "id": "tutorial-05", "kind": "doc",
+      "title": "Part 5 — SpiceDB Authorization",
+      "description": "A zed schema for the café, relationships as data, checks at action time, fail closed on any error — plus pre-filter vs post-filter retrieval.",
+      "tags": ["tutorial", "spicedb", "rebac"],
+      "source": "content/docs/part-05-spicedb-authorization.md", "minutes": 40
+    },
+    {
+      "id": "tutorial-06", "kind": "doc",
+      "title": "Part 6 — Approval Lanes & the Audit Chain",
+      "description": "Digest-bound, expiring, single-use approvals recorded outside the agent's write path — and a hash-chained log whose verify() names any tamper.",
+      "tags": ["tutorial", "approvals", "audit"],
+      "source": "content/docs/part-06-approvals-and-audit.md", "minutes": 40
+    },
+    {
+      "id": "tutorial-07", "kind": "doc",
+      "title": "Part 7 — Tests, Red Team & CI",
+      "description": "Assert on state, not logs: six assertion classes, an injection corpus replayed against the gate, cooldowns, and a GitHub Actions wall on every push.",
+      "tags": ["tutorial", "testing", "ci"],
+      "source": "content/docs/part-07-tests-and-ci.md", "minutes": 35
+    },
+    {
+      "id": "tutorial-08", "kind": "doc",
+      "title": "Part 8 — Deployment, Rollout & Capstone",
+      "description": "The composition root, the pause drill, Docker Compose, the eight-step rollout playbook, the weekly review rhythm — and the capstone replay.",
+      "tags": ["tutorial", "deployment", "rollout"],
+      "source": "content/docs/part-08-deploy-and-capstone.md", "minutes": 40
+    },
+    {
+      "id": "comic-01", "kind": "comic",
+      "title": "Comic 1 — The Night Shift That Succeeded",
+      "description": "Four panels: the whiteboard instructions, the too-literal clearing, nine free coffees, and a receipt the owner will never forget. (Illustration — sample story.)",
+      "tags": ["comic", "cafe", "mental model"],
+      "source": "content/comics/comic-01.png"
+    },
+    {
+      "id": "comic-02", "kind": "comic",
+      "title": "Comic 2 — The Injection and the Wall",
+      "description": "A sneaky message, spiral eyes, a march toward the red button — and the gate dropping between the agent and the side effect. (Illustration.)",
+      "tags": ["comic", "prompt injection"],
+      "source": "content/comics/comic-02.png"
+    },
+    {
+      "id": "comic-03", "kind": "comic",
+      "title": "Comic 3 — One Cup, One Winner",
+      "description": "Two identical calls reach for the same coffee; the database drum stamps one and cuts the other. Idempotency as a comic. (Illustration.)",
+      "tags": ["comic", "concurrency", "idempotency"],
+      "source": "content/comics/comic-03.png"
+    },
+    {
+      "id": "comic-04", "kind": "comic",
+      "title": "Comic 4 — The Gate That Stuck",
+      "description": "Inventory, badges, honest dashboards (green arrow beside red), and a calm morning with the bouncer robot waving through the polite. (Illustration.)",
+      "tags": ["comic", "rollout"],
+      "source": "content/comics/comic-04.png"
+    },
+    {
+      "id": "video-explainer", "kind": "video",
+      "title": "Explainer — Guardrails for AI Agents in 45 Seconds",
+      "description": "A silent slideshow through the suite's diagrams: the gate, the four questions, the race, the chain, the rollout.",
+      "tags": ["video", "explainer"],
+      "source": "content/videos/guardrails-explainer.mp4",
+      "poster": "content/videos/poster.png"
+    },
+    {
+      "id": "story-night-shift", "kind": "story",
+      "title": "Story — The Night Shift That Succeeded",
+      "description": "Piper's Café, three green ticks, and the morning report that was accurate about a catastrophe. How the whiteboard became advice and the gate became the architecture.",
+      "tags": ["story", "cafe", "sample data"],
+      "source": "content/stories/story-the-night-shift-that-succeeded.md"
+    },
+    {
+      "id": "story-twelve-refusals", "kind": "story",
+      "title": "Story — Twelve Refusals and What They Saved",
+      "description": "An agent that deleted 41,388 rows because its guardrail was a sentence. What changed at the boundary, and the auditor's sentence worth framing: the agents we trust most are the ones whose refusals we can count.",
+      "tags": ["story", "audit", "sample data"],
+      "source": "content/stories/story-twelve-refusals.md"
+    },
+    {
+      "id": "checklist-golive", "kind": "checklist",
+      "title": "Interactive Checklist — The Go-Live Audit",
+      "description": "The fourteen-row go-live audit from Workbook Lab 10, runnable in the browser with saved progress: owners, policies, gates, screens, authz, approvals, races, evidence, pause button.",
+      "tags": ["checklist", "go-live"]
+    },
+    {
+      "id": "checklist-gate", "kind": "checklist",
+      "title": "Interactive Checklist — Gate Review",
+      "description": "The gate review checklist: deny by default, Object.hasOwn, strict schemas, deep freeze, real state, digest-bound approvals, re-verify, cooldowns, steering.",
+      "tags": ["checklist", "gate"]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+# Deploys the interactive website to GitHub Pages.
+#
+# Works in BOTH layouts without any edits:
+#   1. This monorepo (website/ folder inside the repo)      → detects and uses website/
+#   2. A standalone repo created from the website/ folder    → detects and uses ./
+#
+# The VITE_BASE environment variable tells Vite the public base path
+# (/repo-name/ for a GitHub *project* site), and the app picks it up twice:
+#   - vite.config.ts  →  const base = process.env.VITE_BASE ?? "/";
+#   - <BrowserRouter basename={import.meta.env.BASE_URL}>  (src/main.tsx)
+# A SPA fallback (404.html = index.html) keeps deep links like /library alive.
+
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---- Dual-friendly path detection ------------------------------------
+      # In the monorepo the app lives in ./website; in a standalone website
+      # repo it lives at the root (package.json sits right next to this
+      # workflow's repo root). Everything below uses ${{ steps.dir.outputs.dir }}.
+      - name: Detect website directory
+        id: dir
+        run: |
+          if [ -f package.json ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=website" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ${{ steps.dir.outputs.dir }}/package-lock.json
+
+      - name: Install dependencies (deterministic)
+        working-directory: ${{ steps.dir.outputs.dir }}
+        run: npm ci
+
+      - name: Build (base path injected for project pages)
+        working-directory: ${{ steps.dir.outputs.dir }}
+        env:
+          # e.g. https://<user>.github.io/agent-guardrails-academy/
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: SPA fallback (404.html) + disable Jekyll
+        working-directory: ${{ steps.dir.outputs.dir }}
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.dir.outputs.dir }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
